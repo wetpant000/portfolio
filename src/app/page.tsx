@@ -66,7 +66,7 @@ export default function Home() {
                   </span>
                 </p>
                 <h1 className="mt-5 font-display text-[2.3rem] leading-[0.9] font-black tracking-[-0.045em] uppercase sm:text-6xl">
-                  {profile.name}.
+                  {profile.displayName}.
                 </h1>
                 <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-display text-xl font-black tracking-[-0.03em] uppercase sm:text-3xl">
                   <span className="inline-block -rotate-1 rounded-sm border-2 border-line bg-yellow px-2 py-0.5 text-[#111] shadow-[4px_4px_0_var(--shadow-c)]">

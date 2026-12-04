@@ -3,6 +3,7 @@
 
 export const profile = {
   name: "K Vijay Kumar Swamy",
+  displayName: "K Vijay Kumar", // shown big on the home page
   shortName: "Vijay",
   handle: "wetpant000",
   role: "Data Science undergrad · Software Developer",
