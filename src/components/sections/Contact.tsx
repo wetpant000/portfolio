@@ -35,7 +35,7 @@ export default function Contact() {
                 {b.key}
               </span>
               <span className="min-w-0">
-                <span className="block font-pixel text-[8px] text-muted">PRESS {b.key} · {b.label.toUpperCase()}</span>
+                <span className="block font-pixel text-[11px] text-muted">PRESS {b.key} · {b.label.toUpperCase()}</span>
                 <span className="mt-1.5 block truncate text-sm font-medium group-hover:text-accent">{b.value}</span>
               </span>
             </a>

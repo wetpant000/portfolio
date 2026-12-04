@@ -1,21 +1,15 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Pixelify_Sans, Press_Start_2P } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Body text: a readable pixel font so the whole site shares the arcade look.
-const pixelBody = Pixelify_Sans({
-  variable: "--font-pixel-body",
+// Jellykit-style type: Inter for text and heavy headlines, JetBrains Mono for small labels.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const pixel = Press_Start_2P({
-  variable: "--font-press-start",
-  weight: "400",
+const mono = JetBrains_Mono({
+  variable: "--font-mono-jb",
   subsets: ["latin"],
 });
 
@@ -62,7 +56,7 @@ export default function RootLayout({
           <style>{`.reveal{opacity:1!important;transform:none!important}.xp-fill{width:var(--w)!important}`}</style>
         </noscript>
       </head>
-      <body className={`${pixelBody.variable} ${geistMono.variable} ${pixel.variable} antialiased`}>
+      <body className={`${inter.variable} ${mono.variable} antialiased`}>
         {children}
       </body>
     </html>

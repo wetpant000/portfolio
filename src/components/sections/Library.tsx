@@ -13,7 +13,7 @@ export default async function Library() {
     <section id="library" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:py-28 sm:px-8">
       <GameHeading stage="STAGE 5" title="LIBRARY" sub="Books from my Goodreads shelf. Pull one out to open it." />
       <Reveal>
-        <div className="mb-4 flex flex-wrap justify-between gap-2 font-pixel text-[8px] text-muted">
+        <div className="mb-4 flex flex-wrap justify-between gap-2 font-pixel text-[11px] text-muted">
           <span>
             READ: <span className="text-gold">{read}</span> · READING: <span className="text-rose">{reading}</span>
           </span>

@@ -214,7 +214,7 @@ export default function BugHunt() {
   return (
     <div className="pixel-box p-4 sm:p-6">
       {/* Scoreboard */}
-      <div className="mb-4 grid grid-cols-2 gap-3 font-pixel text-[8px] sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 font-pixel text-[11px] sm:grid-cols-4">
         <span>
           SCORE <span className="text-accent">{score}</span>
         </span>
@@ -266,7 +266,7 @@ export default function BugHunt() {
               {e.kind === "feature" ? (
                 <span className="flex flex-col items-center">
                   <Sprite rows={FEATURE} color={COLOR.feature} className="h-7 w-7" />
-                  <span className="mt-0.5 font-pixel text-[5px] text-accent">FEATURE</span>
+                  <span className="mt-0.5 font-pixel text-[8px] text-accent">FEATURE</span>
                 </span>
               ) : (
                 <span style={{ transform: `rotate(${deg}deg)` }} className="block">
@@ -284,7 +284,7 @@ export default function BugHunt() {
         {pops.current.map((p) => (
           <span
             key={p.id}
-            className="score-pop pointer-events-none absolute -translate-x-1/2 font-pixel text-[10px]"
+            className="score-pop pointer-events-none absolute -translate-x-1/2 font-pixel text-[12px]"
             style={{ left: `${p.x}%`, top: `${p.y}%`, color: p.color }}
           >
             {p.text}
@@ -321,7 +321,7 @@ export default function BugHunt() {
               <>
                 <p className="font-pixel text-base text-rose sm:text-xl">TIME&apos;S UP!</p>
                 <p className="font-pixel text-2xl text-accent sm:text-4xl">{score}</p>
-                {newBest && <p className="blink font-pixel text-[9px] text-gold">★ NEW HIGH SCORE ★</p>}
+                {newBest && <p className="blink font-pixel text-[11px] text-gold">★ NEW HIGH SCORE ★</p>}
                 <p className="text-sm text-muted">
                   Rank: <span className="font-semibold text-foreground">{rank(score)}</span>
                   <br />

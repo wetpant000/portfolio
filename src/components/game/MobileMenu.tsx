@@ -41,7 +41,7 @@ export default function MobileMenu({ className = "" }: { className?: string }) {
             className="fixed inset-0 z-[100] flex flex-col bg-background/95 backdrop-blur-sm"
           >
             <div className="flex items-center justify-between border-b-4 border-line px-5 py-4">
-              <span className="font-pixel text-[10px] text-gold">⏸ PAUSED</span>
+              <span className="font-pixel text-[12px] text-gold">⏸ PAUSED</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -67,7 +67,7 @@ export default function MobileMenu({ className = "" }: { className?: string }) {
                 </a>
               ))}
             </nav>
-            <p className="pb-8 text-center font-pixel text-[8px] text-muted">
+            <p className="pb-8 text-center font-pixel text-[11px] text-muted">
               PRESS ESC OR ✕ TO RESUME
             </p>
           </div>,

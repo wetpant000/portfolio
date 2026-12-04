@@ -49,7 +49,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
       title={theme === "light" ? "Dark mode" : "Light mode"}
-      className="flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center gap-2 border-2 border-line bg-panel px-2 font-pixel text-[8px] text-foreground transition-colors hover:border-accent hover:text-accent"
+      className="flex h-8 min-w-8 shrink-0 cursor-pointer items-center justify-center gap-2 border-2 border-line bg-panel px-2 font-pixel text-[11px] text-foreground transition-colors hover:border-accent hover:text-accent"
     >
       {/* Stable label until mounted to avoid a hydration mismatch. */}
       <span aria-hidden>{theme === null ? "◐" : theme === "light" ? "☾" : "☀"}</span>

@@ -38,8 +38,8 @@ export default function SkillInventory({ groups }: { groups: { group: string; it
   return (
     <div className="pixel-box mx-auto max-w-4xl p-3 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-pixel text-[10px] text-gold">BAG</p>
-        <p className="font-pixel text-[8px] text-muted">
+        <p className="font-pixel text-[12px] text-gold">BAG</p>
+        <p className="font-pixel text-[11px] text-muted">
           {items.length}/{slots} SLOTS
         </p>
       </div>
@@ -88,7 +88,7 @@ export default function SkillInventory({ groups }: { groups: { group: string; it
 
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t-2 border-line pt-4">
         {groups.map((g, gi) => (
-          <li key={g.group} className="flex items-center gap-2 font-pixel text-[8px] uppercase text-muted">
+          <li key={g.group} className="flex items-center gap-2 font-pixel text-[11px] uppercase text-muted">
             <span aria-hidden className="h-2.5 w-2.5" style={{ background: COLORS[gi % COLORS.length] }} />
             {g.group} · {g.items.length}
           </li>

@@ -43,15 +43,15 @@ export default function Journal({ posts, blogUrl }: { posts: Post[]; blogUrl: st
         onClick={() => setOpen(latest)}
         className="pixel-box lift group block w-full cursor-pointer p-6 text-left sm:p-8"
       >
-        <div className="mb-4 flex flex-wrap items-center gap-3 font-pixel text-[8px]">
-          <span className="bg-gold px-2 py-1.5 text-background">★ LATEST</span>
+        <div className="mb-4 flex flex-wrap items-center gap-3 font-pixel text-[11px]">
+          <span className="border-2 border-line bg-yellow px-2 py-1.5 text-[#111]">★ LATEST</span>
           <span className="text-muted">
             ENTRY {String(total).padStart(2, "0")} · {fmt(latest.published)} · {latest.readMins} MIN READ
           </span>
         </div>
         <h3 className="text-2xl font-semibold transition-colors group-hover:text-accent sm:text-3xl">{latest.title}</h3>
         <p className="mt-3 max-w-3xl leading-relaxed text-foreground/80">{latest.excerpt}</p>
-        <span className="mt-5 inline-flex items-center gap-2 font-pixel text-[9px] text-accent">
+        <span className="mt-5 inline-flex items-center gap-2 font-pixel text-[11px] text-accent">
           <BookOpenText className="h-4 w-4" /> READ ENTRY ▶
         </span>
       </button>
@@ -65,12 +65,12 @@ export default function Journal({ posts, blogUrl }: { posts: Post[]; blogUrl: st
               onClick={() => setOpen(p)}
               className="pixel-box lift group flex h-full w-full cursor-pointer flex-col p-5 text-left"
             >
-              <span className="font-pixel text-[7px] text-muted">
+              <span className="font-pixel text-[10px] text-muted">
                 ENTRY {String(total - 1 - i).padStart(2, "0")} · {fmt(p.published)}
               </span>
               <span className="mt-3 text-lg leading-snug font-semibold transition-colors group-hover:text-accent">{p.title}</span>
               <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{p.excerpt}</span>
-              <span className="mt-auto pt-4 font-pixel text-[7px] text-accent">{p.readMins} MIN · READ ▶</span>
+              <span className="mt-auto pt-4 font-pixel text-[10px] text-accent">{p.readMins} MIN · READ ▶</span>
             </button>
           </li>
         ))}
@@ -82,7 +82,7 @@ export default function Journal({ posts, blogUrl }: { posts: Post[]; blogUrl: st
             ▼ Load more entries
           </button>
         )}
-        <a href={blogUrl} target="_blank" rel="noreferrer" className="font-pixel text-[8px] text-muted transition-colors hover:text-accent">
+        <a href={blogUrl} target="_blank" rel="noreferrer" className="font-pixel text-[11px] text-muted transition-colors hover:text-accent">
           VISIT THE BLOG ↗
         </a>
       </div>
@@ -97,7 +97,7 @@ export default function Journal({ posts, blogUrl }: { posts: Post[]; blogUrl: st
         {open && (
           <article className="page-right pixel-box max-h-[85vh] overflow-y-auto p-6 sm:p-10">
             <div className="mb-6 flex items-start justify-between gap-4">
-              <p className="font-pixel text-[8px] leading-relaxed text-muted">
+              <p className="font-pixel text-[11px] leading-relaxed text-muted">
                 {fmt(open.published)} · {open.readMins} MIN READ
               </p>
               <button

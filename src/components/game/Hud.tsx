@@ -43,22 +43,22 @@ export default function Hud() {
     >
       <div className="border-b-4 border-line bg-panel/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5 min-[360px]:gap-3 min-[360px]:px-4 sm:gap-5 sm:px-6">
-          <a href="#top" className="font-pixel text-[10px] text-gold" tabIndex={visible ? 0 : -1}>
+          <a href="#top" className="font-pixel text-[12px] text-gold" tabIndex={visible ? 0 : -1}>
             P1
           </a>
-          <span className="shrink-0 font-pixel text-[9px] text-foreground">
+          <span className="shrink-0 font-pixel text-[11px] text-foreground">
             LV {Math.max(1, active + 1)}
             <span className="hidden text-muted sm:inline"> · {STAGES[Math.max(0, active)].label}</span>
           </span>
-          <span className="hidden shrink-0 font-pixel text-[8px] text-sky md:inline" title="Depth">
+          <span className="hidden shrink-0 font-pixel text-[11px] text-sky md:inline" title="Depth">
             ▼ {STAGES[Math.max(0, active)].depth}
           </span>
           <div className="flex min-w-0 flex-1 items-center gap-2">
-            <span className="hidden font-pixel text-[8px] text-muted sm:inline">XP</span>
+            <span className="hidden font-pixel text-[11px] text-muted sm:inline">XP</span>
             <div className="xp-track flex-1 !h-[10px]">
               <div className="xp-live" style={{ width: `${progress * 100}%` }} />
             </div>
-            <span className="hidden w-9 text-right font-pixel text-[8px] text-muted min-[360px]:inline">{Math.round(progress * 100)}%</span>
+            <span className="hidden w-9 text-right font-pixel text-[11px] text-muted min-[360px]:inline">{Math.round(progress * 100)}%</span>
           </div>
           <nav className="hidden items-center gap-4 lg:flex">
             {STAGES.map((s, i) => (
@@ -66,7 +66,7 @@ export default function Hud() {
                 key={s.id}
                 href={`#${s.id}`}
                 tabIndex={visible ? 0 : -1}
-                className={`font-pixel text-[8px] uppercase transition-colors hover:text-accent ${
+                className={`font-pixel text-[11px] uppercase transition-colors hover:text-accent ${
                   i === active ? "text-accent" : "text-muted"
                 }`}
               >

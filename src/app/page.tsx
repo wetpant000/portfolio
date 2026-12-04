@@ -30,13 +30,22 @@ export default function Home() {
 
         <div className="pointer-events-none relative z-10 flex h-full flex-col p-4 sm:p-10">
           <header className="flex items-center justify-between gap-4">
-            <span className="pointer-events-auto bg-background/80 px-2 py-1.5 font-pixel text-[10px] text-gold">★ VKS</span>
-            <nav className="pointer-events-auto flex items-center gap-3 bg-background/70 px-2 py-1.5 sm:gap-5 sm:px-3 sm:py-2">
+            <span className="pointer-events-auto flex items-center gap-2 rounded-md border-2 border-line bg-panel px-2.5 py-1.5 font-display text-[15px] font-black tracking-tight shadow-[3px_3px_0_var(--shadow-c)]">
+              {/* Four-colour block logo */}
+              <span aria-hidden className="grid h-4 w-4 grid-cols-2 gap-[2px]">
+                <span className="rounded-[1px] bg-[#fa9387]" />
+                <span className="rounded-[1px] bg-[#8196f5]" />
+                <span className="rounded-[1px] bg-[#fadd7c]" />
+                <span className="rounded-[1px] bg-[#8be4b6]" />
+              </span>
+              VKS
+            </span>
+            <nav className="pointer-events-auto flex items-center gap-3 rounded-md border-2 border-line bg-panel px-2 py-1.5 shadow-[3px_3px_0_var(--shadow-c)] sm:gap-5 sm:px-3 sm:py-2">
               {STAGES.map((s) => (
                 <a
                   key={s.id}
                   href={`#${s.id}`}
-                  className="hidden font-pixel text-[8px] uppercase text-muted transition-colors hover:text-accent lg:inline"
+                  className="hidden font-pixel text-[11px] uppercase text-muted transition-colors hover:text-accent lg:inline"
                 >
                   {s.label}
                 </a>
@@ -50,20 +59,27 @@ export default function Home() {
           <div className="flex flex-1 items-center justify-center py-4">
             <Reveal className="pointer-events-auto w-full max-w-md sm:max-w-lg">
               <div className="pixel-box bg-panel/90 px-5 py-6 text-center backdrop-blur-sm sm:px-8 sm:py-8">
-                <p className="flex items-center justify-between font-pixel text-[8px]">
+                <p className="flex items-center justify-between font-pixel text-[11px]">
                   <span className="text-gold">PLAYER 1</span>
                   <span className="text-accent">
                     <span className="blink">●</span> ONLINE
                   </span>
                 </p>
-                <h1 className="mt-5 text-[1.7rem] leading-tight font-semibold sm:text-4xl">{profile.name}</h1>
-                <p className="mt-2 text-sm text-muted">Class: Data Science · Software Dev</p>
+                <h1 className="mt-5 font-display text-[2.3rem] leading-[0.9] font-black tracking-[-0.045em] uppercase sm:text-6xl">
+                  {profile.name}.
+                </h1>
+                <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-display text-xl font-black tracking-[-0.03em] uppercase sm:text-3xl">
+                  <span className="inline-block -rotate-1 rounded-sm border-2 border-line bg-yellow px-2 py-0.5 text-[#111] shadow-[4px_4px_0_var(--shadow-c)]">
+                    Data Science.
+                  </span>
+                  <span className="text-muted">Software Dev</span>
+                </p>
                 <p className="mt-1.5 flex items-center justify-center gap-1.5 text-sm text-muted">
                   <MapPin aria-hidden className="h-4 w-4 text-accent" />
                   {profile.location}
                 </p>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 font-pixel text-[8px]">
+                <div className="mt-5 grid grid-cols-2 gap-3 font-pixel text-[11px]">
                   <span className="border-2 border-line px-2 py-2.5">
                     LV <span className="text-gold">{yearOfStudy()}</span>
                   </span>
@@ -73,7 +89,7 @@ export default function Home() {
                 </div>
 
                 <div className="mt-4 text-left">
-                  <div className="mb-2 flex justify-between font-pixel text-[7px] text-muted">
+                  <div className="mb-2 flex justify-between font-pixel text-[10px] text-muted">
                     <span>B.TECH XP</span>
                     <span>{xp}%</span>
                   </div>
@@ -93,7 +109,7 @@ export default function Home() {
                         href={l.href}
                         target={l.href.startsWith("http") ? "_blank" : undefined}
                         rel="noreferrer"
-                        className="block border-2 border-line px-2.5 py-2 font-pixel text-[7px] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
+                        className="block border-2 border-line px-2.5 py-2 font-pixel text-[10px] uppercase text-muted transition-colors hover:border-accent hover:text-accent"
                       >
                         {l.label}
                       </a>

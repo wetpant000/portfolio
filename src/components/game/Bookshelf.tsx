@@ -86,7 +86,7 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
                 <span aria-hidden className="absolute inset-x-1 bottom-6 h-1 bg-white/35" />
                 {/* Title running down the spine */}
                 <span className="absolute inset-x-0 top-8 bottom-10 flex items-center justify-center overflow-hidden">
-                  <span className="max-h-full truncate font-pixel text-[9px] leading-none text-white [writing-mode:vertical-rl]">
+                  <span className="max-h-full truncate font-pixel text-[11px] leading-none text-white [writing-mode:vertical-rl]">
                     {b.title}
                   </span>
                 </span>
@@ -96,7 +96,7 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
                 {b.status === "reading" && (
                   <>
                     <span aria-hidden className="absolute -top-0 right-2 h-10 w-2.5 bg-rose" style={{ clipPath: "polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)" }} />
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-rose px-1.5 py-1 font-pixel text-[6px] whitespace-nowrap text-white">
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-rose px-1.5 py-1 font-pixel text-[9px] whitespace-nowrap text-white">
                       READING
                     </span>
                   </>
@@ -114,7 +114,7 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
             style={{ animationDelay: `${books.length * 140}ms` }}
             title="See my Goodreads profile"
           >
-            <span className="font-pixel text-[7px] [writing-mode:vertical-rl]">+ MORE ON GOODREADS</span>
+            <span className="font-pixel text-[10px] [writing-mode:vertical-rl]">+ MORE ON GOODREADS</span>
           </a>
 
           <span className="flex-1" />
@@ -168,7 +168,7 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
             <div className="page-right flex flex-col md:max-h-[80vh] md:overflow-y-auto border-4 border-t-0 border-line bg-panel p-6 md:border-t-4 md:border-l-2 sm:p-8">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <span
-                  className={`px-2 py-1.5 font-pixel text-[7px] ${open.status === "reading" ? "bg-rose text-white" : "bg-gold text-background"}`}
+                  className={`px-2 py-1.5 font-pixel text-[10px] ${open.status === "reading" ? "bg-rose text-white" : "border-2 border-line bg-yellow text-[#111]"}`}
                 >
                   {open.status === "reading" ? "CURRENTLY READING" : "✔ READ"}
                 </span>
@@ -188,17 +188,17 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
               {/* Same three facts for every book */}
               <dl className="mt-5 grid grid-cols-3 gap-3 text-sm">
                 <div className="border-2 border-line px-3 py-2">
-                  <dt className="font-pixel text-[7px] text-muted">STATUS</dt>
+                  <dt className="font-pixel text-[10px] text-muted">STATUS</dt>
                   <dd className={`mt-1 ${open.status === "reading" ? "text-rose" : "text-gold"}`}>
                     {open.status === "reading" ? "Reading" : "Finished"}
                   </dd>
                 </div>
                 <div className="border-2 border-line px-3 py-2">
-                  <dt className="font-pixel text-[7px] text-muted">PUBLISHED</dt>
+                  <dt className="font-pixel text-[10px] text-muted">PUBLISHED</dt>
                   <dd className="mt-1">{open.published ?? "—"}</dd>
                 </div>
                 <div className="border-2 border-line px-3 py-2">
-                  <dt className="font-pixel text-[7px] text-muted">MY RATING</dt>
+                  <dt className="font-pixel text-[10px] text-muted">MY RATING</dt>
                   <dd className="mt-1 text-accent">{open.myRating ? <Stars value={open.myRating} /> : <span className="text-muted">Not rated</span>}</dd>
                 </div>
               </dl>
@@ -213,7 +213,7 @@ export default function Bookshelf({ books, profileUrl }: { books: Book[]; profil
                 </ul>
               )}
 
-              <p className="mt-6 mb-2 font-pixel text-[7px] text-gold">ABOUT THE BOOK</p>
+              <p className="mt-6 mb-2 font-pixel text-[10px] text-gold">ABOUT THE BOOK</p>
               <p className="text-[15px] leading-relaxed whitespace-pre-line text-foreground/85">
                 {open.description ?? "No blurb for this one yet. Open it on Goodreads to read more."}
               </p>

@@ -405,7 +405,7 @@ export default function AsciiBackdrop({ zone }: { zone: Zone }) {
         className="ascii-backdrop pointer-events-none absolute inset-0 -z-10 m-0 overflow-hidden font-mono text-[11px] leading-[1.15] select-none"
         style={{ backgroundImage: z.cfg.ink, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}
       />
-      <p aria-hidden className="pointer-events-none absolute top-4 left-5 z-0 font-pixel text-[7px] tracking-widest text-muted sm:top-6 sm:left-8 sm:text-[8px]">
+      <p aria-hidden className="pointer-events-none absolute top-4 left-5 z-0 font-pixel text-[10px] tracking-widest text-muted sm:top-6 sm:left-8 sm:text-[11px]">
         ▼ {z.depth} · {z.name}
       </p>
     </>

@@ -32,11 +32,11 @@ export default function AchievementToast({ targetId = "trophies" }: { targetId?:
   return (
     <div role="status" className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
       <div className="toast-in pixel-box flex items-center gap-4 px-4 py-3 pr-6">
-        <span className="flex h-11 w-11 items-center justify-center bg-gold/15 p-1.5">
+        <span className="flex h-11 w-11 items-center justify-center bg-yellow/40 p-1.5">
           <PixelArt rows={SPRITES.trophy} palette={tintPalette("var(--gold)")} className="h-full w-full" />
         </span>
         <div>
-          <p className="font-pixel text-[8px] text-gold">ACHIEVEMENT UNLOCKED</p>
+          <p className="font-pixel text-[11px] text-gold">ACHIEVEMENT UNLOCKED</p>
           <p className="mt-1.5 text-sm font-semibold">Explorer</p>
           <p className="text-xs text-muted">Found the trophy room</p>
         </div>

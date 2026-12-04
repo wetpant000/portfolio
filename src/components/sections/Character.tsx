@@ -7,7 +7,7 @@ import XpBar from "@/components/game/XpBar";
 import PerkIcon from "@/components/game/PerkIcon";
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="mb-4 font-pixel text-[10px] text-gold">{children}</h3>
+  <h3 className="mb-4 font-pixel text-[12px] text-gold">{children}</h3>
 );
 
 export default function Character() {
@@ -31,8 +31,8 @@ export default function Character() {
                 sizes="(min-width: 1024px) 380px, 90vw"
                 className="h-auto w-full"
               />
-              <span className="absolute top-3 left-3 bg-gold px-2 py-1.5 font-pixel text-[8px] text-background">P1</span>
-              <span className="absolute top-3 right-3 bg-background/85 px-2 py-1.5 font-pixel text-[8px] text-accent">
+              <span className="absolute top-3 left-3 border-2 border-line bg-yellow px-2 py-1.5 font-pixel text-[11px] text-[#111]">P1</span>
+              <span className="absolute top-3 right-3 bg-background/85 px-2 py-1.5 font-pixel text-[11px] text-accent">
                 <span className="blink">●</span> READY
               </span>
             </div>
@@ -41,7 +41,7 @@ export default function Character() {
                 <p className="font-semibold">{profile.name}</p>
                 <p className="text-xs text-muted">Data Science · Software Dev</p>
               </div>
-              <span className="shrink-0 font-pixel text-[10px] text-gold">LV {lv}</span>
+              <span className="shrink-0 font-pixel text-[12px] text-gold">LV {lv}</span>
             </div>
           </div>
 
@@ -94,7 +94,7 @@ export default function Character() {
             <div className="mt-8 space-y-5">
               {attributes.map((a) => (
                 <div key={a.label}>
-                  <div className="mb-2 flex justify-between font-pixel text-[8px]">
+                  <div className="mb-2 flex justify-between font-pixel text-[11px]">
                     <span>{a.label.toUpperCase()}</span>
                     <span className="text-muted">{a.value}</span>
                   </div>
@@ -113,9 +113,9 @@ export default function Character() {
                   <li key={e.school} className="relative">
                     <span
                       aria-hidden
-                      className={`absolute top-1 -left-[42px] h-5 w-5 border-4 border-line ${current ? "bg-gold" : "bg-accent"}`}
+                      className={`absolute top-1 -left-[42px] h-5 w-5 border-4 border-line ${current ? "bg-yellow" : "bg-accent"}`}
                     />
-                    <p className="font-pixel text-[8px] text-muted">
+                    <p className="font-pixel text-[11px] text-muted">
                       SAVE 0{i + 1} · {e.when}
                       {current && <span className="blink ml-2 text-gold">◆ CURRENT</span>}
                     </p>

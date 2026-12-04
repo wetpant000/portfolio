@@ -1,56 +1,61 @@
 @import "tailwindcss";
 
-/* Dark (default) */
+/* Jellykit-style neo-brutalist palette. Dark (default) */
 :root {
-  --background: #07090b;
-  --foreground: #e6edf3;
-  --muted: #8b949e;
-  --accent: #5eead4;
-  --gold: #fbbf24;
-  --rose: #fb7185;
-  --sky: #60a5fa;
-  --panel: #0e1418;
-  --line: #2f3d48;
-  --depth-tint: #000208;
+  --background: #161616;
+  --foreground: #dcd8cf;
+  --muted: #9a958a;
+  --accent: #8196f5;
+  --gold: #ddc15c;
+  --yellow: #ddc15c;
+  --rose: #fa9387;
+  --sky: #7cdbe4;
+  --panel: #232321;
+  --line: #dcd8cf;
+  --depth-tint: #000000;
   --wood: #7c4a22;
   --wood-dark: #4a2a12;
-  --shadow-c: color-mix(in srgb, var(--accent) 35%, transparent);
-  --sea-gradient: linear-gradient(to bottom, #ccfbf1 0%, #5eead4 35%, #14b8a6 70%, #c8b38a 100%);
+  --shadow-c: #8f8a80;
+  --sea-gradient: linear-gradient(to bottom, #eee9df 0%, #dcd8cf 40%, #ddc15c 75%, #dcb996 100%);
   color-scheme: dark;
 }
 
-/* Light */
+/* Light: warm paper, ink outlines */
 :root[data-theme="light"] {
-  --background: #f4f1ea;
-  --foreground: #14181c;
-  --muted: #5b6470;
-  --accent: #0f766e;
-  --gold: #b45309;
-  --rose: #e11d48;
-  --sky: #1d4ed8;
-  --panel: #fffdf8;
-  --line: #1f2937;
-  --depth-tint: #0f766e;
+  --background: #eee9df;
+  --foreground: #2b2a27;
+  --muted: #6b665c;
+  --accent: #3554f5;
+  --gold: #9a6500;
+  --yellow: #fadd7c;
+  --rose: #d4291b;
+  --sky: #0f7d8c;
+  --panel: #f8f5ee;
+  --line: #2b2a27;
+  /* Deeper sections drift to a warmer paper, never grey. */
+  --depth-tint: #d6c7a8;
   --wood: #a0642e;
   --wood-dark: #6b3f1b;
-  --shadow-c: color-mix(in srgb, var(--accent) 30%, transparent);
-  --sea-gradient: linear-gradient(to bottom, #0e7490 0%, #0f766e 40%, #134e4a 75%, #8a6a32 100%);
+  --shadow-c: #3a3833;
+  --sea-gradient: linear-gradient(to bottom, #2b2a27 0%, #4a463f 50%, #6b665c 80%, #9a6500 100%);
   color-scheme: light;
 }
 
 /* No-JS fallback: follow the system setting. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --background: #f4f1ea;
-    --foreground: #14181c;
-    --muted: #5b6470;
-    --accent: #0f766e;
-    --gold: #b45309;
-    --rose: #e11d48;
-    --sky: #1d4ed8;
-    --panel: #fffdf8;
-    --line: #1f2937;
-    --sea-gradient: linear-gradient(to bottom, #0e7490 0%, #0f766e 40%, #134e4a 75%, #8a6a32 100%);
+    --background: #eee9df;
+    --foreground: #2b2a27;
+    --muted: #6b665c;
+    --accent: #3554f5;
+    --gold: #9a6500;
+    --yellow: #fadd7c;
+    --rose: #d4291b;
+    --sky: #0f7d8c;
+    --panel: #f8f5ee;
+    --line: #2b2a27;
+    --shadow-c: #3a3833;
+    --sea-gradient: linear-gradient(to bottom, #2b2a27 0%, #4a463f 50%, #6b665c 80%, #9a6500 100%);
     color-scheme: light;
   }
 }
@@ -61,15 +66,17 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-gold: var(--gold);
+  --color-yellow: var(--yellow);
   --color-rose: var(--rose);
   --color-sky: var(--sky);
   --color-panel: var(--panel);
   --color-line: var(--line);
   --color-wood: var(--wood);
   --color-wood-dark: var(--wood-dark);
-  --font-sans: var(--font-pixel-body);
-  --font-mono: var(--font-geist-mono);
-  --font-pixel: var(--font-press-start);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono-jb);
+  --font-pixel: var(--font-mono-jb);
+  --font-display: var(--font-inter);
 }
 
 html {
@@ -79,9 +86,8 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-pixel-body), system-ui, sans-serif;
-  font-size: 17px;
-  letter-spacing: 0.01em;
+  font-family: var(--font-inter), "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size: 15px;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -89,81 +95,68 @@ body {
 
 /* In the components layer so Tailwind utilities (mt-auto, etc.) can override. */
 @layer components {
-/* Chunky pixel border with notched corners. */
+/* Neo-brutalist card: ink outline, small radius, hard offset shadow. */
 .pixel-box {
   position: relative;
-  margin: 4px;
   background: var(--panel);
-  box-shadow:
-    0 -4px 0 0 var(--line),
-    0 4px 0 0 var(--line),
-    -4px 0 0 0 var(--line),
-    4px 0 0 0 var(--line);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 0 var(--shadow-c);
 }
 .pixel-box.lift {
-  transition: transform 0.15s steps(3), box-shadow 0.15s steps(3);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .pixel-box.lift:hover {
-  transform: translate(-4px, -4px);
-  box-shadow:
-    0 -4px 0 0 var(--accent),
-    0 4px 0 0 var(--accent),
-    -4px 0 0 0 var(--accent),
-    4px 0 0 0 var(--accent),
-    10px 12px 0 0 var(--shadow-c);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--shadow-c);
 }
 
 .pixel-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  margin: 3px;
-  padding: 0.85rem 1.1rem;
-  font-family: var(--font-press-start), monospace;
-  font-size: 10px;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
   line-height: 1;
-  text-transform: uppercase;
-  color: var(--background);
-  background: var(--accent);
-  box-shadow:
-    0 -3px 0 0 var(--line),
-    0 3px 0 0 var(--line),
-    -3px 0 0 0 var(--line),
-    3px 0 0 0 var(--line),
-    inset -3px -4px 0 0 rgb(0 0 0 / 0.25);
+  color: #111;
+  background: var(--yellow);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 0 var(--shadow-c);
   cursor: pointer;
-  transition: transform 0.08s steps(2), filter 0.15s;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
-/* Secondary button: panel colours instead of the accent fill. */
+/* Secondary button: panel colours instead of the yellow fill. */
 .pixel-btn-alt {
   color: var(--foreground);
   background: var(--panel);
 }
 .pixel-btn:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--shadow-c);
 }
 .pixel-btn:active {
-  transform: translateY(2px);
-  box-shadow:
-    0 -3px 0 0 var(--line),
-    0 3px 0 0 var(--line),
-    -3px 0 0 0 var(--line),
-    3px 0 0 0 var(--line),
-    inset 3px 4px 0 0 rgb(0 0 0 / 0.25);
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--shadow-c);
+}
+
+/* Small uppercase mono labels (the old pixel-font slots). */
+.font-pixel {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Segmented XP / stat bars. */
 .xp-track {
   position: relative;
   height: 14px;
-  margin: 2px;
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
-  box-shadow:
-    0 -2px 0 0 var(--line),
-    0 2px 0 0 var(--line),
-    -2px 0 0 0 var(--line),
-    2px 0 0 0 var(--line);
+  overflow: hidden;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 3px;
 }
 .xp-track::after {
   content: "";
@@ -308,6 +301,8 @@ body {
 }
 :root[data-theme="light"] .ascii-backdrop {
   opacity: 0.55;
+  /* Ink on paper, like the rest of the light theme. */
+  background-image: linear-gradient(to bottom, #4a463f, #6b665c) !important;
 }
 
 /* ---------- Level select: CRT screen ---------- */

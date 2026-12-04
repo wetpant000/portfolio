@@ -40,10 +40,10 @@ export default function Trophies() {
                     </>
                   )}
                 </div>
-                <span className="font-pixel text-[7px] uppercase" style={{ color }}>
+                <span className="font-pixel text-[10px] uppercase" style={{ color }}>
                   ★ {a.tier}
                 </span>
-                <h3 className="mt-3 font-pixel text-[10px] leading-relaxed">{a.title}</h3>
+                <h3 className="mt-3 font-pixel text-[12px] leading-relaxed">{a.title}</h3>
                 {a.desc && <p className="mt-3 text-sm text-muted">{a.desc}</p>}
               </div>
             </Reveal>
@@ -54,8 +54,8 @@ export default function Trophies() {
             <div className="mb-5 flex h-20 w-20 items-end justify-center opacity-60">
               <PixelArt rows={SPRITES.lock} palette={tintPalette("var(--muted)")} className="h-14 w-14" title="Locked badge" />
             </div>
-            <span className="font-pixel text-[7px] text-muted">LOCKED</span>
-            <h3 className="mt-3 font-pixel text-[10px]">???</h3>
+            <span className="font-pixel text-[10px] text-muted">LOCKED</span>
+            <h3 className="mt-3 font-pixel text-[12px]">???</h3>
             <p className="mt-3 text-sm text-muted">Team up with me to unlock</p>
           </div>
         </Reveal>

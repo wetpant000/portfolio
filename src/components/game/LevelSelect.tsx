@@ -9,9 +9,9 @@ const CART_COLORS = ["var(--accent)", "var(--rose)", "var(--gold)", "var(--sky)"
 
 function StatusBadge({ status }: { status: Project["status"] }) {
   return status === "complete" ? (
-    <span className="bg-gold px-2 py-1.5 font-pixel text-[7px] whitespace-nowrap text-background">✔ COMPLETE</span>
+    <span className="border-2 border-line bg-yellow px-2 py-1.5 font-pixel text-[10px] whitespace-nowrap text-[#111]">✔ COMPLETE</span>
   ) : (
-    <span className="border-2 border-rose px-2 py-1 font-pixel text-[7px] whitespace-nowrap text-rose">
+    <span className="border-2 border-rose px-2 py-1 font-pixel text-[10px] whitespace-nowrap text-rose">
       <span className="blink">●</span> IN PROGRESS
     </span>
   );
@@ -43,7 +43,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       {/* ---------- Cartridges ---------- */}
       <div className="min-w-0">
-        <p className="mb-3 font-pixel text-[8px] text-muted">SELECT A CARTRIDGE</p>
+        <p className="mb-3 font-pixel text-[11px] text-muted">SELECT A CARTRIDGE</p>
         <ul role="tablist" aria-label="Projects" className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pt-1 pb-3 lg:flex-col lg:overflow-visible">
           {projects.map((proj, i) => {
             const active = i === idx;
@@ -62,7 +62,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
                 >
                   {/* cartridge body */}
                   <span className={`block border-4 bg-panel p-3 ${active ? "border-[var(--cart)]" : "border-line"}`}>
-                    <span className="mb-2 flex items-center justify-between font-pixel text-[7px]">
+                    <span className="mb-2 flex items-center justify-between font-pixel text-[10px]">
                       <span style={{ color: c }}>{proj.featured ? `WORLD ${i + 1}` : "BONUS"}</span>
                       <span className="text-muted">{proj.status === "complete" ? "✔" : "…"}</span>
                     </span>
@@ -92,7 +92,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
           href={githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 hidden font-pixel text-[8px] text-muted transition-colors hover:text-accent lg:inline-block"
+          className="mt-2 hidden font-pixel text-[11px] text-muted transition-colors hover:text-accent lg:inline-block"
         >
           ▶ ALL REPOS @{handle.toUpperCase()}
         </a>
@@ -102,7 +102,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
       <div className="min-w-0">
         {/* CRT */}
         <div className="pixel-box bg-[#11161b] p-3 sm:p-4">
-          <div className="mb-2 flex items-center justify-between px-1 font-pixel text-[7px] text-[#8b949e]">
+          <div className="mb-2 flex items-center justify-between px-1 font-pixel text-[10px] text-[#8b949e]">
             <span>
               {p.featured ? `LEVEL ${idx + 1}-1` : "BONUS LEVEL"} · {p.name.toUpperCase()}
             </span>
@@ -145,7 +145,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
                 type="button"
                 onClick={() => setMuted((m) => !m)}
                 aria-label={muted ? "Unmute demo" : "Mute demo"}
-                className="absolute right-3 bottom-3 z-10 flex cursor-pointer items-center gap-1.5 border-2 border-white/40 bg-black/60 px-2 py-1.5 font-pixel text-[7px] text-white hover:border-white"
+                className="absolute right-3 bottom-3 z-10 flex cursor-pointer items-center gap-1.5 border-2 border-white/40 bg-black/60 px-2 py-1.5 font-pixel text-[10px] text-white hover:border-white"
               >
                 {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                 {muted ? "SOUND OFF" : "SOUND ON"}
@@ -176,7 +176,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
           {/* caption + thumbnails */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
             <p className="text-sm text-[#c9d1d9]">
-              <span className="font-pixel text-[7px] text-[#8b949e]">
+              <span className="font-pixel text-[10px] text-[#8b949e]">
                 {mediaIdx + 1}/{p.media.length}
               </span>{" "}
               {media.caption}
@@ -218,7 +218,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
               <StatusBadge status={p.status} />
             </div>
             <p className="mb-5 text-muted">{p.subtitle}</p>
-            <p className="mb-3 font-pixel text-[8px] text-gold">OBJECTIVES</p>
+            <p className="mb-3 font-pixel text-[11px] text-gold">OBJECTIVES</p>
             <ul className="space-y-2.5 leading-relaxed text-foreground/85">
               {p.points.map((pt) => (
                 <li key={pt} className="flex gap-2.5">
@@ -231,7 +231,7 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
             </ul>
           </div>
           <div className="flex flex-col">
-            <p className="mb-3 font-pixel text-[8px] text-gold">LOOT</p>
+            <p className="mb-3 font-pixel text-[11px] text-gold">LOOT</p>
             <ul className="mb-6 flex flex-wrap gap-2">
               {p.stack.map((s) => (
                 <li key={s} className="border-2 border-line bg-accent/10 px-2 py-1 text-sm text-accent">
