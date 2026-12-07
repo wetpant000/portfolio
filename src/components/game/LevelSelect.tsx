@@ -239,9 +239,15 @@ export default function LevelSelect({ projects, githubUrl, handle }: { projects:
                 </li>
               ))}
             </ul>
-            <a href={p.repo} target="_blank" rel="noreferrer" className="pixel-btn self-start">
-              ▶ View source
-            </a>
+            {p.repo ? (
+              <a href={p.repo} target="_blank" rel="noreferrer" className="pixel-btn self-start">
+                ▶ View source
+              </a>
+            ) : (
+              <span className="self-start rounded-md border-2 border-dashed border-line px-3 py-2 font-pixel text-[11px] text-muted">
+                Source coming soon
+              </span>
+            )}
           </div>
         </div>
       </div>

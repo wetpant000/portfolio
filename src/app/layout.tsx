@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Jellykit-style type: Inter for text and heavy headlines, JetBrains Mono for small labels.
@@ -58,6 +59,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${mono.variable} antialiased`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );

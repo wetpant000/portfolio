@@ -25,6 +25,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/k-vijay-kumar-56391b278/",
     goodreads: "https://www.goodreads.com/user/show/190059949-vijay",
     blog: "https://kvijaykumars.blogspot.com/",
+    resume: "https://drive.google.com/file/d/1Ellw8SFV-I558zBBFHLzVMT59ltzkeaC/view?usp=sharing",
   },
 };
 
@@ -49,7 +50,7 @@ export type Project = {
   media: ProjectMedia[];
   status: "complete" | "in-progress";
   subtitle: string;
-  repo: string;
+  repo?: string; // leave out when the source isn't public yet
   stack: string[];
   points: string[];
   featured?: boolean;
@@ -119,6 +120,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "Agent Bazaar",
+    media: [
+      { type: "image", src: "/projects/agent-bazaar/haggle.webp", caption: "Haggling with Captain Quill: he counters, the offer is ready to sign" },
+      { type: "image", src: "/projects/agent-bazaar/town.webp", caption: "The pixel market town: walk up to a shop and press E" },
+      { type: "image", src: "/projects/agent-bazaar/intro.webp", caption: "The AI negotiates, the smart contract decides" },
+    ],
+    status: "in-progress",
+    subtitle: "AI shopkeepers, contract-enforced deals",
+    stack: ["Solidity", "Quai", "Phaser", "Node.js", "Claude"],
+    featured: true,
+    points: [
+      "A pixel-art market town where four AI shopkeepers, each with their own personality, haggle with players in chat.",
+      "Every deal is a signed offer that a Bazaar smart contract on Quai settles only within the shop's price floors and daily limits.",
+      "Switch the guard off and jailbreak the AI into a terrible deal, then watch the contract refuse it.",
+      "29 contract tests cover signatures, replay, jailbreak guardrails and reentrancy; shops run on Claude or an offline haggler.",
+    ],
+  },
+  {
     name: "asci",
     media: [{ type: "image", src: "/projects/asci/demo.gif", caption: "Type a word, get an ASCII picture", fit: "contain" }],
     status: "complete",
@@ -156,9 +175,9 @@ export const stats = [
   { value: "8.1", label: "CGPA" },
   { value: "8", label: "Hackathons" },
   { value: "2", label: "Hackathon wins" },
-  { value: "4", label: "Public repos" },
+  { value: "9", label: "Public repos" },
   { value: "3", label: "Prog. languages" },
-  { value: "3", label: "Main quests" },
+  { value: "4", label: "Main quests" },
 ];
 
 export const attributes = [
@@ -195,4 +214,22 @@ export const STAGES = [
   { id: "blog", label: "Blog", depth: "1000m" },
   { id: "arcade", label: "Arcade", depth: "3000m" },
   { id: "contact", label: "Party", depth: "4000m" },
+];
+
+// Hackathons for the log in the Trophy Room (8 entered; the ones listed here).
+export const hackathons: {
+  project: string;
+  event?: string;
+  what: string;
+  date: string;
+  result: "winner" | "entered";
+  link?: string;
+}[] = [
+  { project: "RootLens", event: "CODERED'26 · E-Cell BMSIT&M", what: "Gemini-powered incident investigation", date: "Nov 2026", result: "winner" },
+  { project: "Campus Saathi", what: "Voice campus kiosk on ESP32 with RAG answers", date: "Oct 2026", result: "winner", link: "https://github.com/wetpant000/campus-shaathi" },
+  { project: "ProofLedger", what: "Tamper-proof certificates on Quai", date: "Dec 2026", result: "entered", link: "https://github.com/wetpant000/proofledger" },
+  { project: "ScoreSight", event: "Innodata AI Hackathon", what: "Sheet-music reading benchmark for AI models", date: "Dec 2026", result: "entered" },
+  { project: "Agent Bazaar", event: "Quai Orchard hackathon", what: "AI shopkeepers, contract-enforced deals", date: "Nov 2026", result: "entered" },
+  { project: "HomeDesk", event: "wHACKiest 2026 · MSRIT", what: "MCP agent for household paperwork", date: "Nov 2026", result: "entered", link: "https://github.com/wetpant000/HomeDesk" },
+  { project: "HelioGuard", event: "StarForge · BMSIT&M", what: "Solar flare probability forecaster", date: "Nov 2026", result: "entered" },
 ];

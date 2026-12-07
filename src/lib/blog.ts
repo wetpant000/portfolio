@@ -2,6 +2,9 @@ import "server-only";
 
 export const BLOG_URL = "https://kvijaykumars.blogspot.com/";
 
+// Posts kept on the blog but left off the portfolio (matched against the post URL).
+const HIDDEN = ["fuck-it-focus-on-physical"];
+
 export type Post = {
   id: string;
   title: string;
@@ -56,7 +59,9 @@ export async function getPosts(): Promise<Post[]> {
     });
     if (!res.ok) return [];
     const data = (await res.json()) as { feed?: { entry?: FeedEntry[] } };
-    return (data.feed?.entry ?? []).map((e) => {
+    return (data.feed?.entry ?? [])
+      .filter((e) => !HIDDEN.some((h) => (e.link.find((l) => l.rel === "alternate")?.href ?? "").includes(h)))
+      .map((e) => {
       const paragraphs = toParagraphs(e.content?.$t ?? e.summary?.$t ?? "");
       const words = paragraphs.join(" ").split(/\s+/).filter(Boolean).length;
       const flat = paragraphs.join(" ");

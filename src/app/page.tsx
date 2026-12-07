@@ -122,7 +122,7 @@ export default function Home() {
                     <span className="blink">▶</span> Press Start
                   </a>
                   <a
-                    href="/K-Vijay-Kumar-Swamy-Resume.pdf"
+                    href={profile.links.resume}
                     target="_blank"
                     rel="noreferrer"
                     className="pixel-btn pixel-btn-alt"

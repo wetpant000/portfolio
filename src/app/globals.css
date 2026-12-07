@@ -293,6 +293,11 @@ body {
 
 
 /* ---------- Ambient section backdrops ---------- */
+/* Redrawing a big <pre> every frame shouldn't make the browser re-layout the page. */
+.ascii-backdrop,
+.ascii-hero {
+  contain: strict;
+}
 .ascii-backdrop {
   opacity: 0.7;
   /* Fainter in the middle where the content sits, stronger at the edges. */
@@ -321,14 +326,62 @@ body {
 .crt-on { animation: crt-on 0.45s steps(9) both; }
 
 /* ---------- Trophy room ---------- */
-@keyframes trophy-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+/* Animated icon badges: each line draws in when the card appears, then idles. */
+.badge-icon * {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
 }
-.trophy-bob { animation: trophy-bob 2.4s steps(6) infinite; }
-.trophy-card:hover .trophy-bob { animation-duration: 0.8s; }
-.trophy-glow { opacity: 0.7; transition: opacity 0.2s; }
-.trophy-card:hover .trophy-glow { opacity: 1; }
+[data-shown="true"] .badge-icon * {
+  animation: badge-draw 1.1s ease-out both;
+}
+@keyframes badge-draw {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
+.motion-badge {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.trophy-card:hover .motion-badge,
+.lock-card:hover .motion-badge {
+  transform: translate(-2px, -2px) rotate(-4deg);
+  box-shadow: 5px 5px 0 var(--shadow-c);
+}
+/* Trophy sways on its base */
+.mb-trophy .badge-icon { transform-origin: 50% 90%; animation: badge-sway 3s ease-in-out 1.2s infinite; }
+@keyframes badge-sway {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-9deg); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(0); }
+}
+/* Medal swings from its ribbon */
+.mb-shield .badge-icon { transform-origin: 50% 0%; animation: badge-swing 2.6s ease-in-out 1.2s infinite; }
+@keyframes badge-swing {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(12deg); }
+  75% { transform: rotate(-12deg); }
+}
+/* Lightbulb flickers on */
+.mb-bulb .badge-icon { animation: badge-flicker 3.2s steps(1) 1.2s infinite; }
+@keyframes badge-flicker {
+  0%, 100% { filter: none; }
+  8% { filter: drop-shadow(0 0 6px #fff7b0); }
+  11% { filter: none; }
+  14% { filter: drop-shadow(0 0 9px #fff7b0); }
+  60% { filter: drop-shadow(0 0 5px #fff7b0); }
+}
+/* Git branch keeps redrawing its lines */
+[data-shown="true"] .mb-branch .badge-icon * { animation: badge-draw 1.6s ease-in-out infinite alternate; }
+/* Lock rattles when you try it */
+.lock-card:hover .mb-lock .badge-icon { animation: badge-shake 0.45s ease-in-out 2; }
+@keyframes badge-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px) rotate(-6deg); }
+  75% { transform: translateX(3px) rotate(6deg); }
+}
+/* Faster on hover */
+.trophy-card:hover .badge-icon { animation-duration: 0.9s; }
 @keyframes sparkle {
   0%, 100% { opacity: 0; transform: scale(0.5); }
   50% { opacity: 1; transform: scale(1.2); }
@@ -352,7 +405,8 @@ body {
   .page-left,
   .page-right,
   .crt-on,
-  .trophy-bob,
+  .badge-icon,
+  .badge-icon *,
   .sparkle {
     animation: none;
   }

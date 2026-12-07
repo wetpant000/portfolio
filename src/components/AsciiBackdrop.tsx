@@ -221,6 +221,7 @@ export default function AsciiBackdrop({ zone }: { zone: Zone }) {
 
     const start = performance.now();
     let prev = start, raf = 0, visible = false, bubbleAcc = 0;
+    const fps = window.innerWidth < 640 ? 8 : FPS; // fewer frames on phones
 
     const frame = (now: number, simulate: boolean) => {
       const dt = Math.min(0.15, (now - prev) / 1000);
@@ -374,7 +375,7 @@ export default function AsciiBackdrop({ zone }: { zone: Zone }) {
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || now - prev < 1000 / FPS) return;
+      if (!visible || now - prev < 1000 / fps) return;
       frame(now, true);
     };
 

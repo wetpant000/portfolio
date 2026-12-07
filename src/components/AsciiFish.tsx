@@ -679,9 +679,15 @@ export default function AsciiFish() {
       pre.textContent = out.join("\n");
     };
 
+    // Pause while the hero is scrolled out of view; fewer frames on phones.
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting));
+    io.observe(pre);
+    const fps = window.innerWidth < 640 ? FPS / 2 : FPS;
+
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - prev < 1000 / FPS) return;
+      if (!onScreen || now - prev < 1000 / fps) return;
       frame(now, true);
     };
 
@@ -689,6 +695,7 @@ export default function AsciiFish() {
     else raf = requestAnimationFrame(loop);
 
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("resize", onResize);
@@ -699,7 +706,7 @@ export default function AsciiFish() {
     <pre
       ref={preRef}
       aria-hidden="true"
-      className="absolute inset-0 m-0 select-none overflow-hidden font-mono text-[11px] leading-[1.15] sm:text-[12px]"
+      className="ascii-hero absolute inset-0 m-0 select-none overflow-hidden font-mono text-[11px] leading-[1.15] sm:text-[12px]"
       style={{
         // Surface-to-deep colour shift (theme-aware, see globals.css).
         backgroundImage: "var(--sea-gradient)",
